@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Directory</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e6ed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00d4ff, #5b8bf5, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a8b0;
+            margin-bottom: 30px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 18px 60px 18px 20px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: #fff;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder {
+            color: #a0a8b0;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0a8b0;
+            font-size: 1.2rem;
+        }
+
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: #00d4ff;
+            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.2);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #00d4ff, #5b8bf5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .category-desc {
+            color: #a0a8b0;
+            line-height: 1.6;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #5b8bf5, #ff6b9d);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            border-color: #00d4ff;
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .tool-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, #00d4ff, #5b8bf5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tool-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .tool-desc {
+            color: #a0a8b0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tool-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00d4ff, #5b8bf5);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e6ed;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Search Results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #a0a8b0;
+        }
+
+        .stats {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #a0a8b0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">AI Tools Hub</h1>
+            <p class="subtitle">Discover the best AI tools across all categories</p>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="Search 500+ AI tools..." id="searchInput">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="stats" id="stats">Found <span id="toolCount">24</span> tools</div>
+        </header>
+
+        <!-- Categories -->
+        <section class="categories">
+            <div class="category-card" data-category="image">
+                <div class="category-icon">
+                    <i class="fas fa-image"></i>
+                </div>
+                <h3 class="category-title">Image Generation</h3>
+                <p class="category-desc">Create stunning visuals from text prompts</p>
+            </div>
+            <div class="category-card" data-category="chat">
+                <div class="category-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3 class="category-title">Chatbots</h3>
+                <p class="category-desc">Intelligent conversational AI assistants</p>
+            </div>
+            <div class="category-card" data-category="video">
+                <div class="category-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3 class="category-title">Video Tools</h3>
+                <p class="category-desc">AI-powered video editing and generation</p>
+            </div>
+            <div class="category-card" data-category="audio">
+                <div class="category-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3 class="category-title">Audio Tools</h3>
+                <p class="category-desc">Voice generation and audio processing</p>
+            </div>
+        </section>
+
+        <!-- Tools Grid -->
+        <section class="tools-grid" id="toolsGrid">
+            <!-- Tools will be populated by JavaScript -->
+        </section>
+
+        <!-- No Results -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-search" style="font-size: 4rem; color: #a0a8b0; margin-bottom: 20px;"></i>
+            <h3>No tools found</h3>
+            <p>Try adjusting your search terms</p>
+        </div>
+    </div>
+
+    <script>
+        // Sample AI Tools Data
+        const toolsData = [
+            { id: 1, name: "Midjourney", category: "image", desc: "Advanced AI image generation from text prompts", logo: "MJ", url: "#", docs: "#" },
+            { id: 2, name: "DALL-E 3", category: "image", desc: "OpenAI's latest image generation model", logo: "D3", url: "#", docs: "#" },
+            { id: 3, name: "Stable Diffusion", category: "image", desc: "Open-source text-to-image model", logo: "SD", url: "#", docs: "#" },
+            { id: 4, name: "ChatGPT", category: "chat", desc: "GPT-4 powered conversational AI", logo: "GPT", url: "#", docs: "#" },
+            { id: 5, name: "Claude", category: "chat", desc: "Anthropic's safe AI assistant", logo: "CL", url: "#", docs: "#" },
+            { id: 6, name: "Grok", category: "chat", desc: "xAI's truth-seeking AI", logo: "GR", url: "#", docs: "#" },
+            { id: 7, name: "Runway ML", category: "video", desc: "AI video generation and editing", logo: "RW", url: "#", docs: "#" },
+            { id: 8, name: "Synthesia", category: "video", desc: "AI video with digital avatars", logo: "SYN", url: "#", docs: "#" },
+            { id: 9, name: "Pika Labs", category: "video", desc: "Text-to-video generation", logo: "PI", url: "#", docs: "#" },
+            { id: 10, name: "ElevenLabs", category: "audio", desc: "Realistic voice generation", logo: "EL", url: "#", docs: "#" },
+            { id: 11, name: "Murf AI", category: "audio", desc: "AI voiceovers and text-to-speech", logo: "MU", url: "#", docs: "#" },
+            { id: 12, name: "Luma AI", category: "video", desc: "3D capture and video generation", logo: "LU", url: "#", docs: "#" },
+            // Add more tools as needed
+        ];
+
+        // Initialize
+        let allTools = [...toolsData];
+        let currentFilter = '';
+
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const toolsGrid = document.getElementById('toolsGrid');
+        const noResults = document.getElementById('noResults');
+        const toolCount = document.getElementById('toolCount');
+        const categoryCards = document.querySelectorAll('.category-card');
+
+        // Render Tools
+        function renderTools(tools) {
+            toolsGrid.innerHTML = '';
+            
+            if (tools.length === 0) {
+                noResults.style.display = 'block';
+                toolCount.textContent = '0';
+                return;
+            }
+
+            noResults.style.display = 'none';
+            toolCount.textContent = tools.length;
+
+            tools.forEach(tool => {
+                const toolCard = createToolCard(tool);
+                toolsGrid.appendChild(toolCard);
+            });
+        }
+
+        // Create Tool Card
+        function createToolCard(tool) {
+            const div = document.createElement('div');
+            div.className = 'tool-card';
+            div.dataset.category = tool.category;
+            div.innerHTML = `
+                <div class="tool-header">
+                    <div class="tool-logo">${tool.logo}</div>
+                    <h4 class="tool-title">${tool.name}</h4>
+                </div>
+                <p class="tool-desc">${tool.desc}</p>
+                <div class="tool-links">
+                    <a href="${tool.url}" class="btn btn-primary" target="_blank">Try Now</a>
+                    <a href="${tool.docs}" class="btn btn-secondary" target="_blank">Docs</a>
+                </div>
+            `;
+            return div;
+        }
+
+        // Filter Tools
+        function filterTools() {
+            const query = searchInput.value.toLowerCase().trim();
+            let filtered = allTools;
+
+            if (query) {
+                filtered = filtered.filter(tool => 
+                    tool.name.toLowerCase().includes(query) ||
+                    tool.desc.toLowerCase().includes(query) ||
+                    tool.category.includes(query)
+                );
+            }
+
+            if (currentFilter) {
+                filtered = filtered.filter(tool => tool.category === currentFilter);
+            }
+
+            renderTools(filtered);
+        }
+
+        // Category Filter
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.dataset.category;
+                
+                categoryCards.forEach(c => c.style.transform = 'translateY(0)');
+                card.style.transform = 'translateY(-10px)';
+                
+                if (currentFilter === category) {
+                    currentFilter = '';
+                    categoryCards.forEach(c => c.style.transform = 'translateY(0)');
+                } else {
+                    currentFilter = category;
+                }
+                
+                filterTools();
+            });
+        });
+
+        // Search Input
+        searchInput.addEventListener('input', filterTools);
+
+        // Enter key search
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                filterTools();
+            }
+        });
+
+        // Initialize
+        renderTools(allTools);
+
+        // Add shimmer animation to cards on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.tool-card, .category-card').forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        });
+    </script>
+</body>
+</html>
